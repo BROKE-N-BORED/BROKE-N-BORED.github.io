@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#171219">
+<meta name="theme-color" content="#171512">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,9 +14,9 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#171219; --bg2:#100c14; --panel:#241b2e; --panel2:#2e2240; --line:#3d2f52;
-  --text:#f4effc; --muted:#bcaed2; --faint:#8d7fa8;
-  --accent:#f54959; --accent2:#ff7a5c; --teal:#00c7d9; --gold:#ffa400; --green:#37d67a;
+  --bg:#171512; --bg2:#100f0d; --panel:#1e1c18; --panel2:#27251f; --line:rgba(242,238,230,.09);
+  --text:#f2eee6; --muted:#a49e92; --faint:#6f6a5f;
+  --accent:#f54959; --teal:#00c7d9;
   --tabh:60px; --headh:52px;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -31,57 +31,57 @@ body{
 #app{display:flex; flex-direction:column; height:100dvh; max-width:860px; margin:0 auto; background:var(--bg);}
 header#topbar{
   height:var(--headh); flex:0 0 var(--headh); display:flex; align-items:center; gap:10px;
-  padding:0 14px; background:linear-gradient(180deg,#241426,#1b1220); border-bottom:1px solid var(--line);
+  padding:0 14px; background:var(--bg); border-bottom:1px solid var(--line);
 }
-header#topbar .logo{font-size:20px;}
-header#topbar h1{font-size:17px; margin:0; font-weight:800; letter-spacing:.3px;}
+header#topbar .logo{display:flex; align-items:center; color:var(--accent);}
+header#topbar h1{font-size:17px; margin:0; font-weight:600;}
 header#topbar .sub{font-size:11px; color:var(--muted); margin-left:auto; text-align:right;}
 main#views{flex:1 1 auto; position:relative; overflow:hidden; min-height:0;}
 .view{display:none; flex-direction:column; height:100%; min-height:0;}
 .view.active{display:flex;}
 .scroll{overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; flex:1 1 auto; min-height:0;}
 nav#tabbar{
-  flex:0 0 var(--tabh); height:var(--tabh); display:flex; background:#120d18; border-top:1px solid var(--line);
+  flex:0 0 var(--tabh); height:var(--tabh); display:flex; background:var(--bg2); border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom);
 }
 nav#tabbar button{
-  flex:1; background:none; border:0; color:var(--faint); font-size:11px; font-weight:700;
+  flex:1; background:none; border:0; color:var(--faint); font-size:11px; font-weight:500;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; cursor:pointer;
 }
-nav#tabbar button .ic{font-size:20px; line-height:1;}
-nav#tabbar button.on{color:#fff;}
-nav#tabbar button.on .ic{filter:drop-shadow(0 0 6px var(--accent));}
-h2.vt{font-size:15px; margin:0; padding:10px 14px 4px; color:var(--text);}
+nav#tabbar button .ic{display:flex; align-items:center; justify-content:center;}
+nav#tabbar button .ic svg{width:21px; height:21px;}
+nav#tabbar button.on{color:var(--text);}
+nav#tabbar button.on .ic{color:var(--accent);}
+h2.vt{font-size:15px; font-weight:600; margin:0; padding:10px 14px 4px; color:var(--text);}
 .btn{
   appearance:none; border:1px solid var(--line); background:var(--panel2); color:var(--text);
-  border-radius:12px; padding:10px 14px; font-size:14px; font-weight:700; cursor:pointer;
+  border-radius:10px; padding:10px 14px; font-size:14px; font-weight:500; cursor:pointer;
 }
 .btn:active{transform:scale(.98);}
-.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
-.btn.teal{background:var(--teal); border-color:var(--teal); color:#062a30;}
-.btn.gold{background:var(--gold); border-color:var(--gold); color:#33200a;}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600;}
+.btn.teal{background:var(--panel2); border-color:var(--line); color:var(--text);}
 .btn.ghost{background:transparent;}
-.btn.small{padding:6px 10px; font-size:12px; border-radius:9px;}
+.btn.small{padding:6px 10px; font-size:12px; border-radius:8px;}
 .btn:disabled{opacity:.42; cursor:not-allowed;}
 .btnrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
 input[type=text],input[type=search],select{
-  background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px;
+  background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px;
   padding:9px 11px; font-size:14px; width:100%;
 }
 select{appearance:none; -webkit-appearance:none; padding-right:28px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23bcaed2' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a49e92' stroke-width='2' fill='none'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:right 10px center;}
 input[type=range]{width:100%; accent-color:var(--accent); height:30px;}
-label.lbl{font-size:12px; font-weight:700; color:var(--muted); display:block; margin:8px 0 4px;}
-.card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:12px; margin:8px 12px;}
+label.lbl{font-size:12px; font-weight:500; color:var(--muted); display:block; margin:8px 0 4px;}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; margin:8px 12px;}
 .note{font-size:12px; color:var(--muted); line-height:1.45;}
 .small{font-size:11px; color:var(--faint);}
 .pill{display:inline-block; padding:2px 8px; border-radius:20px; background:var(--panel2); border:1px solid var(--line); font-size:11px; font-weight:700; color:var(--muted);}
 /* accordion */
-.acc{border:1px solid var(--line); border-radius:14px; margin:8px 12px; background:var(--panel); overflow:hidden;}
+.acc{border:1px solid var(--line); border-radius:12px; margin:8px 12px; background:var(--panel); overflow:hidden;}
 .acc>button.acc-head{
   width:100%; background:none; border:0; color:var(--text); text-align:left; padding:12px 14px;
-  font-size:14px; font-weight:800; display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+  font-size:14px; font-weight:600; display:flex; justify-content:space-between; align-items:center; cursor:pointer;
 }
 .acc .acc-body{display:none; padding:0 12px 12px;}
 .acc.open .acc-body{display:block;}
@@ -89,29 +89,29 @@ label.lbl{font-size:12px; font-weight:700; color:var(--muted); display:block; ma
 .acc.open .chev{transform:rotate(90deg);}
 /* chat */
 #chatLog{padding:10px 12px; display:flex; flex-direction:column; gap:10px;}
-.msg{max-width:92%; border-radius:16px; padding:10px 12px; font-size:14px; line-height:1.45;}
+.msg{max-width:92%; border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.45;}
 .msg.sys{background:var(--panel); border:1px solid var(--line); align-self:flex-start;}
-.msg.me{background:#3a2140; border:1px solid var(--line); align-self:flex-end;}
-.msg .strip{display:flex; height:44px; border-radius:9px; overflow:hidden; margin-top:8px; border:1px solid rgba(0,0,0,.4);}
+.msg.me{background:var(--panel2); border:1px solid var(--line); align-self:flex-end;}
+.msg .strip{display:flex; height:44px; border-radius:4px; overflow:hidden; margin-top:8px; border:1px solid rgba(0,0,0,.4);}
 .msg .strip div{flex:1;}
 .msg .names{font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;}
 .chatbar{flex:0 0 auto; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg2); border-top:1px solid var(--line);}
 /* library */
-.pal-card{background:var(--panel); border:1px solid var(--line); border-radius:16px; margin:8px 12px; padding:12px;}
-.pal-card .strip{display:flex; height:52px; border-radius:10px; overflow:hidden; border:1px solid rgba(0,0,0,.45); margin:8px 0;}
+.pal-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; margin:8px 12px; padding:12px;}
+.pal-card .strip{display:flex; height:52px; border-radius:4px; overflow:hidden; border:1px solid rgba(0,0,0,.45); margin:8px 0;}
 .pal-card .strip div{flex:1;}
 .pal-head{display:flex; align-items:center; gap:8px;}
-.pal-head .nm{font-weight:800; font-size:15px; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.pal-head .nm{font-weight:600; font-size:15px; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .folder-head{display:flex; align-items:center; gap:8px; padding:12px 14px 2px;}
-.folder-head .fn{font-weight:800; font-size:13px; color:var(--gold); text-transform:uppercase; letter-spacing:.6px; flex:1;}
+.folder-head .fn{font-weight:500; font-size:13px; color:var(--muted); flex:1;}
 /* editor */
-.ed-row{display:flex; align-items:center; gap:9px; background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:8px; margin:6px 12px;}
-.ed-row .sw{width:44px; height:44px; border-radius:10px; flex:0 0 44px; border:2px solid transparent; position:relative; cursor:pointer;}
+.ed-row{display:flex; align-items:center; gap:9px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; margin:6px 12px;}
+.ed-row .sw{width:44px; height:44px; border-radius:8px; flex:0 0 44px; border:2px solid transparent; position:relative; cursor:pointer;}
 .ed-row.picked .sw{border-color:#fff; box-shadow:0 0 0 2px var(--teal);}
-.ed-row .picknum{position:absolute; top:-7px; left:-7px; background:var(--teal); color:#04222a; font-size:11px; font-weight:900; width:19px; height:19px; border-radius:50%; display:none; align-items:center; justify-content:center;}
+.ed-row .picknum{position:absolute; top:-7px; left:-7px; background:var(--teal); color:#04222a; font-size:11px; font-weight:600; width:19px; height:19px; border-radius:50%; display:none; align-items:center; justify-content:center;}
 .ed-row.picked .picknum{display:flex;}
 .ed-row .meta{flex:1; min-width:0;}
-.ed-row .meta .cn{font-weight:700; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ed-row .meta .cn{font-weight:500; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .ed-row .meta .hx{font-size:11px; color:var(--muted); font-family:ui-monospace,Menlo,monospace;}
 .ed-row .arrows{display:flex; flex-direction:column; gap:3px;}
 .ed-row .arrows button,.iconbtn{
@@ -119,8 +119,8 @@ label.lbl{font-size:12px; font-weight:700; color:var(--muted); display:block; ma
   width:30px; height:24px; font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center;
 }
 .ed-row.dragging{opacity:.55; outline:2px dashed var(--teal);}
-.blendbox{background:linear-gradient(135deg,#2b1a33,#1d2438); border:1px solid var(--line); border-radius:16px; margin:8px 12px; padding:12px;}
-.bigsw{width:64px; height:64px; border-radius:14px; border:1px solid rgba(0,0,0,.5); flex:0 0 64px;}
+.blendbox{background:var(--panel); border:1px solid var(--line); border-radius:12px; margin:8px 12px; padding:12px;}
+.bigsw{width:64px; height:64px; border-radius:10px; border:1px solid rgba(0,0,0,.5); flex:0 0 64px;}
 /* paint */
 #paintWrap{flex:1 1 auto; display:flex; min-height:0;}
 #paintSide{
@@ -129,26 +129,25 @@ label.lbl{font-size:12px; font-weight:700; color:var(--muted); display:block; ma
 }
 #paintSide .side-scroll{overflow-y:auto; flex:1; overscroll-behavior:contain; padding:6px;}
 .side-pal{margin-bottom:10px;}
-.side-pal .sp-name{font-size:10px; font-weight:800; color:var(--muted); margin:2px 1px 4px; line-height:1.25;}
+.side-pal .sp-name{font-size:10px; font-weight:500; color:var(--muted); margin:2px 1px 4px; line-height:1.25;}
 #paintSideScroll .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:4px;}
-#paintSideScroll .grid button{height:30px; border-radius:7px; border:2px solid transparent; cursor:pointer; padding:0;}
+#paintSideScroll .grid button{height:30px; border-radius:6px; border:2px solid transparent; cursor:pointer; padding:0;}
 #paintSideScroll .grid button.on{border-color:#fff;}
 #paintMain{flex:1 1 auto; display:flex; flex-direction:column; min-width:0; min-height:0;}
-#canvasHolder{flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:8px; min-height:0; background:
-  radial-gradient(circle at 30% 20%, #201728, var(--bg2));}
-canvas#paintCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 24px rgba(0,0,0,.55); max-width:100%; max-height:100%;}
+#canvasHolder{flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:8px; min-height:0; background:var(--bg2);}
+canvas#paintCanvas{touch-action:none; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.4); max-width:100%; max-height:100%;}
 #paintControls{flex:0 0 auto; max-height:46%; overflow-y:auto; overscroll-behavior:contain; border-top:1px solid var(--line); background:var(--bg2); padding:8px 10px calc(8px + env(safe-area-inset-bottom));}
 #paintControls .acc{margin:6px 0;}
 .ctl-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
 .curcolor{display:flex; align-items:center; gap:8px;}
-.curcolor .chip{width:38px; height:38px; border-radius:10px; border:1px solid rgba(0,0,0,.5); flex:0 0 38px;}
+.curcolor .chip{width:38px; height:38px; border-radius:8px; border:1px solid rgba(0,0,0,.5); flex:0 0 38px;}
 .stk-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;}
-.stk-grid button{background:var(--panel2); border:1px solid var(--line); border-radius:10px; height:52px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:4px;}
+.stk-grid button{background:var(--panel2); border:1px solid var(--line); border-radius:8px; height:52px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:4px;}
 .stk-grid button canvas{max-width:100%; max-height:100%;}
 .stk-grid button.art{background-color:#3a3a44; background-image:conic-gradient(#5c5c68 25%, #43434e 0 50%, #5c5c68 0 75%, #43434e 0); background-size:14px 14px; padding:2px;}
 .stk-grid button.art.armed{outline:3px solid var(--teal); outline-offset:1px;}
-#brushPreview{background-image:conic-gradient(#c9c9c9 25%, #f4f4f4 0 50%, #c9c9c9 0 75%, #f4f4f4 0); background-size:22px 22px; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.5);}
-.blayer{display:flex; gap:8px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px; margin:6px 0;}
+#brushPreview{background-image:conic-gradient(#c9c9c9 25%, #f4f4f4 0 50%, #c9c9c9 0 75%, #f4f4f4 0); background-size:22px 22px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.4);}
+.blayer{display:flex; gap:8px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; margin:6px 0;}
 .blayer img{width:44px; height:44px; border-radius:8px; flex:0 0 44px; background-color:#3a3a44; background-image:conic-gradient(#5c5c68 25%, #43434e 0 50%, #5c5c68 0 75%, #43434e 0); background-size:10px 10px;}
 .blayer .ctl{flex:1; min-width:0;}
 .blayer select{width:100%; margin-top:4px;}
@@ -156,15 +155,15 @@ canvas#paintCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 24px 
 .dabdot{width:22px; height:22px; border-radius:50%; border:1px solid rgba(0,0,0,.5); display:inline-block;}
 /* stamps */
 #stampHolder{display:flex; align-items:center; justify-content:center; padding:12px; flex:0 0 auto;}
-canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.5);
+canvas#stampCanvas{touch-action:none; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.4);
   background-image:conic-gradient(#c9c9c9 25%, #f4f4f4 0 50%, #c9c9c9 0 75%, #f4f4f4 0); background-size:22px 22px;}
-.stamp-item{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:8px; margin:6px 12px;}
+.stamp-item{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; margin:6px 12px;}
 .stamp-item .thumb{width:52px; height:52px; border-radius:9px; flex:0 0 52px;
   background-image:conic-gradient(#c9c9c9 25%, #f4f4f4 0 50%, #c9c9c9 0 75%, #f4f4f4 0); background-size:12px 12px;
   display:flex; align-items:center; justify-content:center; overflow:hidden;}
 .stamp-item .thumb img{max-width:100%; max-height:100%;}
 /* photo sheet */
-#photoSheet{position:fixed; inset:0; background:rgba(8,5,12,.97); z-index:60; display:none; flex-direction:column;}
+#photoSheet{position:fixed; inset:0; background:rgba(10,9,8,.97); z-index:60; display:none; flex-direction:column;}
 #photoSheet.open{display:flex;}
 #cropHolder{flex:1; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; min-height:0;}
 #cropStage{position:relative; touch-action:none;}
@@ -174,8 +173,8 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
 /* toast */
 #toast{
   position:fixed; left:50%; bottom:calc(var(--tabh) + 18px); transform:translateX(-50%) translateY(20px);
-  background:#33244a; color:#fff; border:1px solid var(--line); padding:10px 16px; border-radius:24px;
-  font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:all .2s; z-index:99; max-width:88vw; text-align:center;
+  background:#2a2721; color:#fff; border:1px solid var(--line); padding:10px 16px; border-radius:24px;
+  font-size:13px; font-weight:500; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:99; max-width:88vw; text-align:center;
 }
 #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
 .hidden{display:none !important;}
@@ -186,7 +185,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="logo">🎨</div>
+    <div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="5" height="14" rx="1"/><rect x="9.5" y="5" width="5" height="14" rx="1" opacity=".6"/><rect x="16" y="5" width="5" height="14" rx="1" opacity=".32"/></svg></div>
     <h1>Color Palettes</h1>
     <div class="sub" id="topSub">your studio,<br>no app needed</div>
   </header>
@@ -197,8 +196,8 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
       <div class="scroll" id="chatScroll"><div id="chatLog"></div></div>
       <div class="chatbar">
         <div class="btnrow">
-          <button class="btn primary" id="btnTakePhoto" style="flex:1">📷 Take a Photo</button>
-          <button class="btn teal" id="btnPickPhoto" style="flex:1">🖼️ Pick a Photo</button>
+          <button class="btn primary" id="btnTakePhoto" style="flex:1">Take a photo</button>
+          <button class="btn teal" id="btnPickPhoto" style="flex:1">Pick a photo</button>
         </div>
         <div class="note" style="margin-top:6px">Send a picture, get a palette pulled from it — every real color that's in it, darkest to lightest, every color with its own name. Three colors or twenty, no filler.</div>
       </div>
@@ -210,7 +209,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
     <section class="view" id="view-library">
       <div class="btnrow" style="padding:10px 12px 0;">
         <button class="btn small teal" id="btnNewFolder">＋ Folder</button>
-        <button class="btn small" id="btnCombineMode">⛓ Combine</button>
+        <button class="btn small" id="btnCombineMode">Combine</button>
         <span class="pill" id="libCount"></span>
       </div>
       <div class="scroll" id="libScroll"><div id="libList"></div></div>
@@ -228,7 +227,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
     <section class="view" id="view-editor">
       <div class="btnrow" style="padding:10px 12px 0;">
         <button class="btn small" id="btnEdBack">← Library</button>
-        <span style="font-weight:800; font-size:15px;">Edit palette</span>
+        <span style="font-weight:600; font-size:15px;">Edit palette</span>
         <button class="btn small primary" id="btnEdSave" style="margin-left:auto">Save</button>
       </div>
       <div class="scroll" id="edScroll">
@@ -243,10 +242,10 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
           <button class="acc-head" type="button">Remix &amp; tidy up <span class="chev">▸</span></button>
           <div class="acc-body">
             <div class="btnrow">
-              <button class="btn small" id="btnRainbow">🌈 Rainbow sort</button>
-              <button class="btn small" id="btnDedupe">🧹 Remove look-alikes</button>
-              <button class="btn small" id="btnDarkLight">🌗 Dark → light sort</button>
-              <button class="btn small" id="btnDupPal">📄 Duplicate palette</button>
+              <button class="btn small" id="btnRainbow">Rainbow sort</button>
+              <button class="btn small" id="btnDedupe">Remove look-alikes</button>
+              <button class="btn small" id="btnDarkLight">Dark → light sort</button>
+              <button class="btn small" id="btnDupPal">Duplicate palette</button>
             </div>
             <label class="lbl">Pull colors from another palette</label>
             <div class="btnrow">
@@ -257,7 +256,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
           </div>
         </div>
         <div class="blendbox">
-          <div style="font-weight:800; margin-bottom:6px;">Mix colors</div>
+          <div style="font-weight:600; margin-bottom:6px;">Mix colors</div>
           <div class="btnrow">
             <button class="btn teal" id="btnAutoBlend">Auto Blend</button>
             <span class="pill" id="pickCount">0 picked</span>
@@ -268,7 +267,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
             <div style="display:flex; gap:10px; align-items:center;">
               <div class="bigsw" id="blendSw"></div>
               <div>
-                <div id="blendName" style="font-weight:800; font-size:16px;"></div>
+                <div id="blendName" style="font-weight:600; font-size:16px;"></div>
                 <div id="blendHex" class="small" style="font-family:ui-monospace,Menlo,monospace; font-size:13px;"></div>
               </div>
             </div>
@@ -298,23 +297,23 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
               <div>
                 <label class="lbl" style="margin-top:0">Tool</label>
                 <select id="toolSel">
-                  <option value="paint">🖌 Paint</option>
-                  <option value="blend">🫠 Blend (smear wet paint)</option>
-                  <option value="picker">💧 Picker</option>
-                  <option value="eraser">🧽 Eraser</option>
-                  <option value="fill">🪣 Fill</option>
-                  <option value="blur">🌫 Blur</option>
-                  <option value="sharpen">🔪 Sharpen</option>
-                  <option value="push">🌊 Push paint</option>
-                  <option value="knife">🍰 Palette Knife</option>
-                  <option value="rainbow">🌈 Rainbow brush</option>
-                  <option value="glow">✨ Glow brush</option>
-                  <option value="lighten">🔆 Lighten</option>
-                  <option value="darken">🌑 Darken</option>
-                  <option value="clone">👥 Clone stamp</option>
-                  <option value="custombrush">🖌 My brush (from Brushes tab)</option>
-                  <option value="gradient">🎆 Gradient fill</option>
-                  <option value="shapes">🔷 Shapes</option>
+                  <option value="paint">Paint</option>
+                  <option value="blend">Blend (smear wet paint)</option>
+                  <option value="picker">Picker</option>
+                  <option value="eraser">Eraser</option>
+                  <option value="fill">Fill</option>
+                  <option value="blur">Blur</option>
+                  <option value="sharpen">Sharpen</option>
+                  <option value="push">Push paint</option>
+                  <option value="knife">Palette knife</option>
+                  <option value="rainbow">Rainbow brush</option>
+                  <option value="glow">Glow brush</option>
+                  <option value="lighten">Lighten</option>
+                  <option value="darken">Darken</option>
+                  <option value="clone">Clone stamp</option>
+                  <option value="custombrush">My brush (from Brushes tab)</option>
+                  <option value="gradient">Gradient fill</option>
+                  <option value="shapes">Shapes</option>
                 </select>
               </div>
               <div>
@@ -347,7 +346,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
             <div class="curcolor" style="margin:4px 0 2px;">
               <div class="chip" id="curChip"></div>
               <div style="flex:1; min-width:0;">
-                <div id="curName" style="font-weight:800; font-size:13px;">—</div>
+                <div id="curName" style="font-weight:600; font-size:13px;">—</div>
                 <div id="curHex" class="small" style="font-family:ui-monospace,Menlo,monospace;">tap a color on the left</div>
               </div>
               <div class="chip" id="partnerChip" title="Partner color (gradients)" style="width:30px;height:30px;flex-basis:30px;"></div>
@@ -355,8 +354,8 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
             </div>
             <div class="btnrow" style="margin-top:6px;">
               <button class="btn small" id="btnUndo">↩ Undo</button>
-              <button class="btn small" id="btnClearCanvas">🗑 Clear</button>
-              <button class="btn small gold" id="btnExport">⬇ Export image</button>
+              <button class="btn small" id="btnClearCanvas">Clear</button>
+              <button class="btn small primary" id="btnExport">Export image</button>
               <select id="exportFmt" style="width:auto; flex:0 0 92px;"><option value="png">PNG</option><option value="jpg">JPG</option></select>
             </div>
             <div class="acc" id="accSym">
@@ -378,7 +377,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
                 <button class="btn small ghost" id="btnCanvasWhite">White canvas</button></div>
                 <label class="lbl">Trace a photo (guide under your paint — never exported)</label>
                 <div class="btnrow">
-                  <button class="btn small" id="btnTracePick">🖼 Pick photo</button>
+                  <button class="btn small" id="btnTracePick">Pick photo</button>
                   <button class="btn small ghost" id="btnTraceOff">Remove</button>
                 </div>
                 <label class="lbl">How faint · <span id="traceVal">45</span>%</label>
@@ -388,9 +387,9 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
             </div>
             <div class="acc" id="accStickers">
               <button class="acc-head" type="button">Stamps &amp; stickers <span class="chev">▸</span></button>
-              <div class="acc-body"><div class="btnrow" style="margin-bottom:8px;"><button class="btn small teal" id="btnMakeSticker">✂ Make sticker from my painting</button></div><div id="stickerLib"></div>
+              <div class="acc-body"><div class="btnrow" style="margin-bottom:8px;"><button class="btn small teal" id="btnMakeSticker">Make sticker from my painting</button></div><div id="stickerLib"></div>
                 <div id="stickerCtl" class="hidden" style="margin-top:10px; border-top:1px solid var(--line); padding-top:8px;">
-                  <div style="font-weight:800; font-size:13px;" id="stickerName">Sticker</div>
+                  <div style="font-weight:600; font-size:13px;" id="stickerName">Sticker</div>
                   <label class="lbl">Size · <span id="stkSizeVal">220</span></label>
                   <input type="range" id="stkSize" min="30" max="640" value="220">
                   <label class="lbl">Spin · <span id="stkRotVal">0</span>°</label>
@@ -409,17 +408,17 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
             <div class="acc" id="accMixPad">
               <button class="acc-head" type="button">Mixing pad <span class="chev">▸</span></button>
               <div class="acc-body">
-                <div class="note">Tap “＋ dab” to drop the brush color on the pad, rub them together with Mix — real pigment mixing, like paint.</div>
+                <div class="note">Tap “+ dab” to drop the brush color on the pad, rub them together with Mix — real pigment mixing, like paint.</div>
                 <div id="padDabs" style="display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; min-height:24px;"></div>
                 <div class="btnrow">
-                  <button class="btn small teal" id="btnPadAdd">＋ dab</button>
-                  <button class="btn small primary" id="btnPadMix">🌀 Mix</button>
+                  <button class="btn small teal" id="btnPadAdd">+ dab</button>
+                  <button class="btn small primary" id="btnPadMix">Mix</button>
                   <button class="btn small ghost" id="btnPadClear">Clear pad</button>
                 </div>
                 <div id="padResult" class="hidden" style="margin-top:10px;">
                   <div style="display:flex; gap:10px; align-items:center;">
                     <div class="bigsw" id="padSw" style="width:48px;height:48px;flex-basis:48px;"></div>
-                    <div><div id="padName" style="font-weight:800;"></div><div id="padHex" class="small" style="font-family:ui-monospace,Menlo,monospace;"></div></div>
+                    <div><div id="padName" style="font-weight:600;"></div><div id="padHex" class="small" style="font-family:ui-monospace,Menlo,monospace;"></div></div>
                   </div>
                   <div class="btnrow" style="margin-top:8px;">
                     <button class="btn small teal" id="btnPadUse">Load on brush</button>
@@ -460,7 +459,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
         <input type="range" id="brushBRot" min="0" max="360" value="0">
         <div class="lbl" style="margin-top:10px;">Layers — the top of this list paints on top</div>
         <div id="brushLayers"></div>
-        <div class="btnrow"><button class="btn small teal" id="btnBrushAddLayer">＋ Add a stamp layer</button></div>
+        <div class="btnrow"><button class="btn small teal" id="btnBrushAddLayer">+ Add a stamp layer</button></div>
         <div id="brushPicker" class="hidden" style="margin-top:8px;">
           <div class="lbl">Tap one of your saved stamps or stickers to add it as a layer</div>
           <div class="stk-grid" id="brushPickerGrid"></div>
@@ -486,9 +485,9 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
         <label class="lbl">Brush size · <span id="stampSizeVal">18</span></label>
         <input type="range" id="stampSize" min="1" max="80" value="18">
         <div class="btnrow">
-          <button class="btn small" id="btnStampEraser">🧽 Eraser</button>
+          <button class="btn small" id="btnStampEraser">Eraser</button>
           <button class="btn small" id="btnStampUndo">↩ Undo</button>
-          <button class="btn small" id="btnStampClear">🗑 Clear</button>
+          <button class="btn small" id="btnStampClear">Clear</button>
         </div>
         <div class="btnrow" style="margin-top:8px;">
           <input type="text" id="stampName" placeholder="Name your stamp…" style="flex:1">
@@ -503,28 +502,28 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
     <section class="view" id="view-menu">
       <div class="scroll">
         <div class="card">
-          <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Color Palettes — the website</div>
+          <div style="font-weight:600; font-size:16px; margin-bottom:4px;">Color Palettes — the website</div>
           <div class="note">This is your palette studio as a plain website. It lives in this browser — your palettes, stamps and paintings are saved on this device (browser storage), not inside any app. Add it to your home screen and it opens like an app.</div>
         </div>
         <div class="card">
-          <div style="font-weight:800; margin-bottom:8px;">App</div>
+          <div style="font-weight:600; margin-bottom:8px;">App</div>
           <div class="btnrow">
-            <button class="btn" id="btnMenuRefresh">🔄 Refresh</button>
-            <button class="btn" id="btnMenuHome">🏠 Add to Home Screen — how</button>
+            <button class="btn" id="btnMenuRefresh">Refresh</button>
+            <button class="btn" id="btnMenuHome">Add to Home Screen — how</button>
           </div>
           <div class="note hidden" id="homeHow" style="margin-top:8px;">In Chrome: tap the ⋮ menu (top right) → “Add to Home screen”. The palettes icon lands on your home screen and opens straight here.</div>
         </div>
         <div class="card">
-          <div style="font-weight:800; margin-bottom:8px;">Your library backup</div>
+          <div style="font-weight:600; margin-bottom:8px;">Your library backup</div>
           <div class="note" style="margin-bottom:8px;">Download a backup file of your palettes, folders and stamps, or bring one back in. Good idea before switching phones or clearing the browser.</div>
           <div class="btnrow">
-            <button class="btn teal" id="btnBackup">⬇ Download backup</button>
-            <button class="btn" id="btnRestore">⬆ Restore backup</button>
+            <button class="btn teal" id="btnBackup">Download backup</button>
+            <button class="btn" id="btnRestore">Restore backup</button>
             <input type="file" id="fileRestore" accept="application/json" class="hidden">
           </div>
         </div>
         <div class="card">
-          <div style="font-weight:800; margin-bottom:8px;">Start over</div>
+          <div style="font-weight:600; margin-bottom:8px;">Start over</div>
           <div class="note" style="margin-bottom:8px;">Wipes this browser's copy and reloads the library your studio started with.</div>
           <button class="btn" id="btnReset">Reset to the starting library</button>
         </div>
@@ -534,12 +533,12 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
   </main>
 
   <nav id="tabbar">
-    <button data-tab="chat"><span class="ic">💬</span>Chat</button>
-    <button data-tab="library"><span class="ic">🎨</span>Library</button>
-    <button data-tab="paint"><span class="ic">🖌</span>Paint</button>
-    <button data-tab="brushes"><span class="ic">🖌️</span>Brushes</button>
-    <button data-tab="stamps"><span class="ic">🔖</span>Stamps</button>
-    <button data-tab="menu"><span class="ic">☰</span>Menu</button>
+    <button data-tab="chat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>Chat</button>
+    <button data-tab="library"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.8" r="1" fill="currentColor" stroke="none"/></svg></span>Library</button>
+    <button data-tab="paint"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>Paint</button>
+    <button data-tab="brushes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Brushes</button>
+    <button data-tab="stamps"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg></span>Stamps</button>
+    <button data-tab="menu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Menu</button>
   </nav>
 </div>
 
@@ -547,7 +546,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
 <div id="photoSheet">
   <div class="btnrow" style="padding:12px;">
     <button class="btn ghost" id="btnPhotoCancel">✕ Cancel</button>
-    <span style="font-weight:800;">Fix up your photo</span>
+    <span style="font-weight:600;">Fix up your photo</span>
   </div>
   <div id="cropHolder">
     <div id="cropStage">
@@ -564,7 +563,7 @@ canvas#stampCanvas{touch-action:none; border-radius:10px; box-shadow:0 4px 18px 
     </div>
     <div class="note" style="margin:6px 0;">Drag the box to move it, drag the dot to resize.</div>
     <div class="btnrow">
-      <button class="btn" id="btnRemoveBg">✂ Remove background</button>
+      <button class="btn" id="btnRemoveBg">Remove background</button>
       <span class="pill hidden" id="bgState">background removed</span>
     </div>
     <div class="btnrow" style="margin-top:10px;">
@@ -793,7 +792,7 @@ function renderChat(){
       nm.textContent=m.palette.colors.map(c=>c.name+' '+c.hex).join(' · ');
       d.appendChild(nm);
       if(!m.saved){
-        const btn=document.createElement('button'); btn.className='btn teal small'; btn.style.marginTop='8px'; btn.textContent='💾 Save to Library';
+        const btn=document.createElement('button'); btn.className='btn teal small'; btn.style.marginTop='8px'; btn.textContent='Save to Library';
         btn.addEventListener('click', ()=>{
           const p={id:uid(), name:m.palette.name, folderId:null, colors:m.palette.colors.map(c=>({...c}))};
           S.palettes.push(p); m.saved=true; saveState(); renderChat();
@@ -923,7 +922,7 @@ function finishPhoto(useCrop){
   const names=nameColorSet(colors.map(x=>x.hex));
   const pal={ name:'Photo Palette — '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
     colors: colors.map((x,i)=>({name:names[i], hex:x.hex, note:''})) };
-  S.chat.push({who:'me', text:'📷 Sent a photo'});
+  S.chat.push({who:'me', text:'Sent a photo'});
   chatSay('Here\'s the palette from your photo — darkest to lightest:', pal);
 }
 $('#btnUseCrop').addEventListener('click', ()=>finishPhoto(true));
@@ -994,7 +993,7 @@ function renderLibrary(){
     if(g.folder || S.folders.length){
       const head=document.createElement('div'); head.className='folder-head';
       const fid=g.folder?g.folder.id:'__none';
-      head.innerHTML='<span class="fn">'+(g.folder? '📁 '+esc(g.folder.name) : 'Unfiled')+' · '+g.items.length+'</span>';
+      head.innerHTML='<span class="fn">'+(g.folder? esc(g.folder.name) : 'Unfiled')+' · '+g.items.length+'</span>';
       const tog=document.createElement('button'); tog.className='btn small ghost'; tog.textContent=collapsedFolders.has(fid)?'▸ Show':'▾ Hide';
       tog.addEventListener('click', ()=>{ collapsedFolders.has(fid)?collapsedFolders.delete(fid):collapsedFolders.add(fid); renderLibrary(); });
       head.appendChild(tog);
@@ -1031,13 +1030,13 @@ function paletteCard(p){
   names.textContent=p.colors.map(c=>c.name).join(' · ');
   card.appendChild(names);
   const row=document.createElement('div'); row.className='btnrow'; row.style.marginTop='8px';
-  const ed=document.createElement('button'); ed.className='btn small primary'; ed.textContent='✏️ Edit';
+  const ed=document.createElement('button'); ed.className='btn small primary'; ed.textContent='Edit';
   ed.addEventListener('click', ()=>openEditor(p.id)); row.appendChild(ed);
   const mv=document.createElement('select'); mv.style.width='auto'; mv.style.flex='0 1 150px';
-  mv.innerHTML='<option value="">📁 Move to…</option>'+S.folders.map(f=>'<option value="'+f.id+'"'+(p.folderId===f.id?' selected':'')+'>'+esc(f.name)+'</option>').join('')+(p.folderId?'<option value="__unfile">Unfiled</option>':'');
+  mv.innerHTML='<option value="">Move to…</option>'+S.folders.map(f=>'<option value="'+f.id+'"'+(p.folderId===f.id?' selected':'')+'>'+esc(f.name)+'</option>').join('')+(p.folderId?'<option value="__unfile">Unfiled</option>':'');
   mv.addEventListener('change', ()=>{ if(mv.value==='__unfile') p.folderId=null; else if(mv.value) p.folderId=mv.value; saveState(); renderLibrary(); toast('Moved “'+p.name+'”'); });
   row.appendChild(mv);
-  const del=document.createElement('button'); del.className='btn small ghost'; del.textContent='🗑';
+  const del=document.createElement('button'); del.className='btn small ghost'; del.textContent='Delete';
   del.addEventListener('click', ()=>{ if(confirm('Delete palette “'+p.name+'”? This can\'t be undone.')){ S.palettes=S.palettes.filter(x=>x.id!==p.id); saveState(); renderLibrary(); } });
   row.appendChild(del);
   card.appendChild(row);
@@ -1049,10 +1048,10 @@ $('#btnNewFolder').addEventListener('click', ()=>{
 });
 $('#btnCombineMode').addEventListener('click', ()=>{
   combineMode=!combineMode; combinePicks.clear();
-  $('#btnCombineMode').textContent=combineMode?'✕ Cancel combine':'⛓ Combine';
+  $('#btnCombineMode').textContent=combineMode?'✕ Cancel combine':'Combine';
   renderLibrary();
 });
-$('#btnCancelCombine').addEventListener('click', ()=>{ combineMode=false; combinePicks.clear(); $('#btnCombineMode').textContent='⛓ Combine'; renderLibrary(); });
+$('#btnCancelCombine').addEventListener('click', ()=>{ combineMode=false; combinePicks.clear(); $('#btnCombineMode').textContent='Combine'; renderLibrary(); });
 $('#btnDoCombine').addEventListener('click', ()=>{
   if(combinePicks.size<2){ toast('Pick at least 2 palettes'); return; }
   const name=$('#combineName').value.trim()||'Combined Set';
@@ -1068,7 +1067,7 @@ $('#btnDoCombine').addEventListener('click', ()=>{
     return {...c, name:uniqueColorName(c.hex, used)};
   });
   S.palettes.push({id:uid(), name, folderId:null, colors:finalColors});
-  saveState(); combineMode=false; combinePicks.clear(); $('#btnCombineMode').textContent='⛓ Combine'; $('#combineName').value='';
+  saveState(); combineMode=false; combinePicks.clear(); $('#btnCombineMode').textContent='Combine'; $('#combineName').value='';
   renderLibrary(); toast('Combined '+finalColors.length+' colors into “'+name+'”');
 });
 
@@ -1496,7 +1495,7 @@ function renderLayerList(){
     const btn=document.createElement('button'); btn.className='btn small'+(activeLayer===li?' primary':''); btn.style.flex='1';
     btn.textContent=(activeLayer===li?'● ':'○ ')+'Layer '+(li+1);
     btn.addEventListener('click', ()=>{ activeLayer=li; renderLayerList(); });
-    const eye=document.createElement('button'); eye.className='btn small ghost'; eye.textContent=layerVisible[li]?'👁':'🚫';
+    const eye=document.createElement('button'); eye.className='btn small ghost'; eye.textContent=layerVisible[li]?'Hide':'Show';
     eye.addEventListener('click', ()=>{ layerVisible[li]=!layerVisible[li]; layers[li].style; renderLayerList(); applyLayerVisibility(); });
     row.appendChild(btn); row.appendChild(eye); list.appendChild(row);
   });
@@ -1551,7 +1550,7 @@ function renderPad(){
     d.addEventListener('click', ()=>{ padDabs.splice(i,1); renderPad(); });
     wrap.appendChild(d);
   });
-  if(!padDabs.length) wrap.innerHTML='<span class="small">empty — tap ＋ dab (tap a dab to remove it)</span>';
+  if(!padDabs.length) wrap.innerHTML='<span class="small">empty — tap + dab (tap a dab to remove it)</span>';
 }
 $('#btnPadAdd').addEventListener('click', ()=>{ padDabs.push(brush.hex); renderPad(); });
 $('#btnPadClear').addEventListener('click', ()=>{ padDabs=[]; padResult=null; $('#padResult').classList.add('hidden'); renderPad(); });
@@ -1677,7 +1676,7 @@ $('#btnStkStamp').addEventListener('click', ()=>{
   ctx.save(); ctx.globalAlpha=g.opacity; ctx.translate(g.x,g.y); ctx.rotate(g.rot*Math.PI/180); ctx.scale(g.flip?-1:1,1);
   ctx.drawImage(g.img,-g.size/2,-g.size/2,g.size,g.size);
   ctx.restore();
-  ghost=null; $('#stickerCtl').classList.add('hidden'); renderComposite(); toast('Stamped!');
+  ghost=null; $('#stickerCtl').classList.add('hidden'); renderComposite(); toast('Stamped');
 });
 /* ghost dragging on the paint canvas */
 (function(){
@@ -1744,7 +1743,7 @@ stampCanvas.addEventListener('pointermove', e=>{
 $('#stampSize').addEventListener('input', e=>$('#stampSizeVal').textContent=e.target.value);
 $('#btnStampEraser').addEventListener('click', ()=>{
   stampEraser=!stampEraser;
-  $('#btnStampEraser').textContent=stampEraser?'🖌 Brush':'🧽 Eraser';
+  $('#btnStampEraser').textContent=stampEraser?'Brush':'Eraser';
   $('#btnStampEraser').classList.toggle('primary', stampEraser);
 });
 $('#btnStampUndo').addEventListener('click', ()=>{
@@ -1768,7 +1767,7 @@ function renderStampColors(){
     b.style.cssText='width:34px;height:34px;border-radius:9px;border:2px solid '+(stampColor===c.hex?'#fff':'transparent')+';cursor:pointer;';
     TC(b,c.hex);
     b.title=c.name+' '+c.hex;
-    b.addEventListener('click', ()=>{ stampColor=c.hex; stampEraser=false; $('#btnStampEraser').textContent='🧽 Eraser'; $('#btnStampEraser').classList.remove('primary'); renderStampColors(); });
+    b.addEventListener('click', ()=>{ stampColor=c.hex; stampEraser=false; $('#btnStampEraser').textContent='Eraser'; $('#btnStampEraser').classList.remove('primary'); renderStampColors(); });
     wrap.appendChild(b);
   });
 }
@@ -1792,7 +1791,7 @@ function renderStampList(){
   S.stamps.forEach(st=>{
     const item=document.createElement('div'); item.className='stamp-item';
     const th=document.createElement('div'); th.className='thumb'; const im=document.createElement('img'); im.src=st.img; th.appendChild(im);
-    const nm=document.createElement('div'); nm.style.cssText='flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'; nm.textContent=st.name;
+    const nm=document.createElement('div'); nm.style.cssText='flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'; nm.textContent=st.name;
     const ed=document.createElement('button'); ed.className='btn small'; ed.textContent='Edit';
     ed.addEventListener('click', ()=>{
       const img=new Image(); img.onload=()=>{ pushStampUndo(); sctx.clearRect(0,0,480,480); sctx.drawImage(img,0,0,480,480); };
@@ -1801,7 +1800,7 @@ function renderStampList(){
     });
     const ren=document.createElement('button'); ren.className='btn small ghost'; ren.textContent='Rename';
     ren.addEventListener('click', ()=>{ const n=prompt('Stamp name:', st.name); if(n&&n.trim()){ st.name=n.trim(); saveState(); renderStampList(); renderStickerLib(); } });
-    const del=document.createElement('button'); del.className='btn small ghost'; del.textContent='🗑';
+    const del=document.createElement('button'); del.className='btn small ghost'; del.textContent='Delete';
     del.addEventListener('click', ()=>{ if(confirm('Delete stamp “'+st.name+'”?')){ S.stamps=S.stamps.filter(x=>x.id!==st.id); saveState(); renderStampList(); renderStickerLib(); } });
     item.appendChild(th); item.appendChild(nm); item.appendChild(ed); item.appendChild(ren); item.appendChild(del);
     list.appendChild(item);
@@ -1875,7 +1874,7 @@ function renderBrushLayers(){
     const row=document.createElement('div'); row.className='blayer';
     const im=document.createElement('img'); im.src=L.src; im.alt=L.name; row.appendChild(im);
     const ctl=document.createElement('div'); ctl.className='ctl';
-    const title=document.createElement('div'); title.style.cssText='font-weight:800; font-size:13px;';
+    const title=document.createElement('div'); title.style.cssText='font-weight:600; font-size:13px;';
     title.textContent=L.name+(i===brushDraft.layers.length-1?' · top layer':'');
     ctl.appendChild(title);
     const opL=document.createElement('label'); opL.className='lbl';
@@ -1941,7 +1940,7 @@ function renderBrushSaved(){
   S.brushes.forEach(br=>{
     const item=document.createElement('div'); item.className='stamp-item';
     const th=document.createElement('div'); th.className='thumb'; const im=document.createElement('img'); im.src=br.img; th.appendChild(im);
-    const nm=document.createElement('div'); nm.style.cssText='flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'; nm.textContent=br.name;
+    const nm=document.createElement('div'); nm.style.cssText='flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'; nm.textContent=br.name;
     const ed=document.createElement('button'); ed.className='btn small'; ed.textContent='Edit';
     ed.addEventListener('click', ()=>{
       editingBrushId=br.id;
@@ -1953,7 +1952,7 @@ function renderBrushSaved(){
       renderBrushLayers(); renderBrushPreview();
       toast('Editing brush “'+br.name+'”');
     });
-    const del=document.createElement('button'); del.className='btn small ghost'; del.textContent='🗑';
+    const del=document.createElement('button'); del.className='btn small ghost'; del.textContent='Delete';
     del.addEventListener('click', ()=>{ if(confirm('Delete brush “'+br.name+'”?')){ S.brushes=S.brushes.filter(x=>x.id!==br.id); if(activeBrushId===br.id) activeBrushId=null; saveState(); renderBrushSaved(); renderStickerLib(); } });
     item.appendChild(th); item.appendChild(nm); item.appendChild(ed); item.appendChild(del);
     list.appendChild(item);
