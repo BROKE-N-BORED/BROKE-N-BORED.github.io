@@ -157,6 +157,8 @@ canvas#paintCanvas{touch-action:none; border-radius:8px; box-shadow:0 2px 10px r
 #stampHolder{display:flex; align-items:center; justify-content:center; padding:12px; flex:0 0 auto;}
 canvas#stampCanvas{touch-action:none; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.4);
   background-image:conic-gradient(#c9c9c9 25%, #f4f4f4 0 50%, #c9c9c9 0 75%, #f4f4f4 0); background-size:22px 22px;}
+canvas#brushPaintCanvas{touch-action:none; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.4);
+  background-image:conic-gradient(#c9c9c9 25%, #f4f4f4 0 50%, #c9c9c9 0 75%, #f4f4f4 0); background-size:22px 22px;}
 .stamp-item{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; margin:6px 12px;}
 .stamp-item .thumb{width:52px; height:52px; border-radius:9px; flex:0 0 52px;
   background-image:conic-gradient(#c9c9c9 25%, #f4f4f4 0 50%, #c9c9c9 0 75%, #f4f4f4 0); background-size:12px 12px;
@@ -451,6 +453,25 @@ canvas#stampCanvas{touch-action:none; border-radius:8px; box-shadow:0 2px 10px r
     <!-- ============ BRUSHES ============ -->
     <section class="view" id="view-brushes">
       <div class="scroll" style="padding:0 12px 12px;">
+        <div class="lbl" style="margin-top:10px;">Paint a new brush</div>
+        <div style="display:flex; justify-content:center; padding:8px 0 4px;"><canvas id="brushPaintCanvas" width="480" height="480"></canvas></div>
+        <div class="note" style="text-align:center;">Draw the brush tip on the checkerboard — whatever shows the grid stays see-through.</div>
+        <div class="btnrow" style="margin-top:8px;">
+          <select id="bpPalSel" style="flex:1"></select>
+        </div>
+        <div id="bpColors" style="display:flex; gap:5px; flex-wrap:wrap; margin-top:8px;"></div>
+        <label class="lbl">Brush size · <span id="bpSizeVal">18</span></label>
+        <input type="range" id="bpSize" min="1" max="80" value="18">
+        <div class="btnrow">
+          <button class="btn small" id="btnBpEraser">Eraser</button>
+          <button class="btn small" id="btnBpUndo">↩ Undo</button>
+          <button class="btn small" id="btnBpClear">Clear</button>
+        </div>
+        <div class="btnrow" style="margin-top:8px;">
+          <input type="text" id="bpName" placeholder="Name your brush…" style="flex:1">
+          <button class="btn primary" id="btnBpSave">Save painted brush</button>
+        </div>
+        <div class="lbl" style="margin-top:16px;">Build from stamp layers</div>
         <div style="display:flex; justify-content:center; padding:12px 0 4px;"><canvas id="brushPreview" width="480" height="480" style="width:min(300px,80vw); height:min(300px,80vw);"></canvas></div>
         <div class="note" style="text-align:center;">Preview — the grey-and-white grid is the see-through part.</div>
         <label class="lbl">Brush size · <span id="brushBSizeVal">220</span></label>
@@ -459,9 +480,9 @@ canvas#stampCanvas{touch-action:none; border-radius:8px; box-shadow:0 2px 10px r
         <input type="range" id="brushBRot" min="0" max="360" value="0">
         <div class="lbl" style="margin-top:10px;">Layers — the top of this list paints on top</div>
         <div id="brushLayers"></div>
-        <div class="btnrow"><button class="btn small teal" id="btnBrushAddLayer">+ Add a stamp layer</button></div>
+        <div class="btnrow"><button class="btn small teal" id="btnBrushAddLayer">+ Add a layer</button></div>
         <div id="brushPicker" class="hidden" style="margin-top:8px;">
-          <div class="lbl">Tap one of your saved stamps or stickers to add it as a layer</div>
+          <div class="lbl">Tap a saved stamp, sticker or painted brush to add it as a layer</div>
           <div class="stk-grid" id="brushPickerGrid"></div>
         </div>
         <div class="btnrow" style="margin-top:10px;">
@@ -608,7 +629,7 @@ function TC(el,hex){
   const small=checkerURL(96, 12, '#5c5c68', '#43434e');
   const st=document.createElement('style');
   st.textContent=
-    '#stampCanvas,#brushPreview{background-image:url('+big+') !important; background-size:100% 100% !important; background-repeat:no-repeat !important;}'+
+    '#stampCanvas,#brushPreview,#brushPaintCanvas{background-image:url('+big+') !important; background-size:100% 100% !important; background-repeat:no-repeat !important;}'+
     '.stk-grid button.art,.blayer img,.stamp-item .thumb{background-image:url('+small+') !important; background-size:100% 100% !important; background-repeat:no-repeat !important;}';
   document.head.appendChild(st);
 })();
@@ -1807,6 +1828,88 @@ function renderStampList(){
   });
 }
 
+
+/* ================= paint your own brush ================= */
+const bpCanvas=$('#brushPaintCanvas'), bpctx=bpCanvas.getContext('2d');
+let bpColor='#F54959', bpEraser=false, bpStroke=null, editingPaintedBrushId=null;
+const bpUndo=[];
+function sizeBpCanvas(){
+  const size=clamp(Math.min(window.innerWidth-24, 420), 220, 420);
+  bpCanvas.style.width=size+'px'; bpCanvas.style.height=size+'px';
+}
+function bpPos(e){ const r=bpCanvas.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*480, y:(e.clientY-r.top)/r.height*480}; }
+function bpDab(p){
+  const r=+$('#bpSize').value;
+  bpctx.save();
+  if(bpEraser){ bpctx.globalCompositeOperation='destination-out'; }
+  else bpctx.fillStyle=bpColor;
+  bpctx.beginPath(); bpctx.arc(p.x,p.y,r,0,7); bpctx.fill(); bpctx.restore();
+}
+function pushBpUndo(){
+  const copy=document.createElement('canvas'); copy.width=480; copy.height=480;
+  copy.getContext('2d').drawImage(bpCanvas,0,0); bpUndo.push(copy); if(bpUndo.length>20) bpUndo.shift();
+}
+bpCanvas.addEventListener('pointerdown', e=>{
+  e.preventDefault(); try{bpCanvas.setPointerCapture(e.pointerId);}catch(_){}
+  pushBpUndo(); bpStroke={last:bpPos(e)}; bpDab(bpStroke.last);
+});
+bpCanvas.addEventListener('pointermove', e=>{
+  if(!bpStroke) return;
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  evs.forEach(ev=>{
+    const p=bpPos(ev); const from=bpStroke.last;
+    const dist=Math.hypot(p.x-from.x,p.y-from.y); const spacing=Math.max(1, +$('#bpSize').value*0.25);
+    const steps=Math.max(1,Math.ceil(dist/spacing));
+    for(let i=1;i<=steps;i++) bpDab({x:from.x+(p.x-from.x)*i/steps, y:from.y+(p.y-from.y)*i/steps});
+    bpStroke.last=p;
+  });
+});
+['pointerup','pointercancel'].forEach(ev=>bpCanvas.addEventListener(ev, ()=>bpStroke=null));
+$('#bpSize').addEventListener('input', e=>$('#bpSizeVal').textContent=e.target.value);
+$('#btnBpEraser').addEventListener('click', ()=>{
+  bpEraser=!bpEraser;
+  $('#btnBpEraser').textContent=bpEraser?'Brush':'Eraser';
+  $('#btnBpEraser').classList.toggle('primary', bpEraser);
+});
+$('#btnBpUndo').addEventListener('click', ()=>{
+  const u=bpUndo.pop(); if(!u){ toast('Nothing to undo'); return; }
+  bpctx.clearRect(0,0,480,480); bpctx.drawImage(u,0,0);
+});
+$('#btnBpClear').addEventListener('click', ()=>{ pushBpUndo(); bpctx.clearRect(0,0,480,480); });
+function renderBpTab(){
+  const sel=$('#bpPalSel');
+  const cur=sel.value;
+  sel.innerHTML=S.palettes.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
+  if(cur && S.palettes.some(p=>p.id===cur)) sel.value=cur;
+  renderBpColors(); sizeBpCanvas();
+}
+function renderBpColors(){
+  const p=palById($('#bpPalSel').value) || S.palettes[0];
+  const wrap=$('#bpColors'); wrap.innerHTML='';
+  if(!p) return;
+  p.colors.forEach(c=>{
+    const b=document.createElement('button');
+    b.style.cssText='width:34px;height:34px;border-radius:9px;border:2px solid '+(bpColor===c.hex?'#fff':'transparent')+';cursor:pointer;';
+    TC(b,c.hex);
+    b.title=c.name+' '+c.hex;
+    b.addEventListener('click', ()=>{ bpColor=c.hex; bpEraser=false; $('#btnBpEraser').textContent='Eraser'; $('#btnBpEraser').classList.remove('primary'); renderBpColors(); });
+    wrap.appendChild(b);
+  });
+}
+$('#bpPalSel').addEventListener('change', renderBpColors);
+$('#btnBpSave').addEventListener('click', ()=>{
+  const name=$('#bpName').value.trim();
+  if(!name){ toast('Give your brush a name first'); return; }
+  const d=bpctx.getImageData(0,0,480,480).data; let any=false;
+  for(let i=3;i<d.length;i+=16){ if(d[i]>0){ any=true; break; } }
+  if(!any){ toast('The canvas is empty — draw something first'); return; }
+  const img=bpCanvas.toDataURL('image/png');
+  if(editingPaintedBrushId){ const b=S.brushes.find(x=>x.id===editingPaintedBrushId); if(b){ b.name=name; b.img=img; } editingPaintedBrushId=null; $('#btnBpSave').textContent='Save painted brush'; }
+  else S.brushes.push({id:uid(), name, size:220, rotation:0, layers:[], painted:true, img});
+  saveState(); renderBrushSaved(); renderStickerLib();
+  toast('Brush “'+name+'” saved — find it in Paint under My brushes');
+});
+
 /* ================= brushes — layered stamps as a brush tip ================= */
 const BRUSH_GRADIENTS={
   none:null,
@@ -1908,8 +2011,8 @@ function renderBrushLayers(){
 }
 function renderBrushPicker(){
   const grid=$('#brushPickerGrid'); grid.innerHTML='';
-  const items=[...S.stamps, ...S.stickers];
-  if(!items.length){ grid.innerHTML='<div class="small">No stamps or stickers yet — draw a stamp in the Stamps tab first.</div>'; return; }
+  const items=[...S.stamps, ...S.stickers, ...S.brushes.filter(b=>b.painted).map(b=>({img:b.img, name:b.name+' (painted brush)'}))];
+  if(!items.length){ grid.innerHTML='<div class="small">No stamps, stickers or painted brushes yet — paint a brush above, or draw a stamp in the Stamps tab.</div>'; return; }
   items.forEach(it=>grid.appendChild(artButton(it, ()=>{
     brushDraft.layers.push({src:it.img, name:it.name, opacity:1, gradient:'none', texture:'none'});
     $('#brushPicker').classList.add('hidden');
@@ -1936,13 +2039,19 @@ $('#btnBrushSave').addEventListener('click', ()=>{
 function renderBrushSaved(){
   const list=$('#brushSavedList'); if(!list) return;
   list.innerHTML='';
-  if(!S.brushes.length){ list.innerHTML='<div class="note">No brushes yet. Stack a couple of stamps above and save your first one.</div>'; return; }
+  if(!S.brushes.length){ list.innerHTML='<div class="note">No brushes yet. Paint one at the top of this tab, or stack a couple of stamps and save your first one.</div>'; return; }
   S.brushes.forEach(br=>{
     const item=document.createElement('div'); item.className='stamp-item';
     const th=document.createElement('div'); th.className='thumb'; const im=document.createElement('img'); im.src=br.img; th.appendChild(im);
     const nm=document.createElement('div'); nm.style.cssText='flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'; nm.textContent=br.name;
     const ed=document.createElement('button'); ed.className='btn small'; ed.textContent='Edit';
     ed.addEventListener('click', ()=>{
+      if(br.painted){
+        const img=new Image(); img.onload=()=>{ pushBpUndo(); bpctx.clearRect(0,0,480,480); bpctx.drawImage(img,0,0,480,480); };
+        img.src=br.img; editingPaintedBrushId=br.id; $('#bpName').value=br.name; $('#btnBpSave').textContent='Save changes';
+        showTab('brushes'); toast('Editing painted brush “'+br.name+'” — Save changes when done');
+        return;
+      }
       editingBrushId=br.id;
       brushDraft={name:br.name, size:br.size, rotation:br.rotation, layers:br.layers.map(l=>({...l}))};
       $('#brushName').value=br.name;
@@ -1960,6 +2069,7 @@ function renderBrushSaved(){
 }
 function renderBrushTab(){
   if(!brushDraft) brushDraft=newBrushDraft();
+  renderBpTab();
   renderBrushLayers(); renderBrushPreview(); renderBrushSaved();
 }
 /* painting with a saved brush: the layered stack is the tip */
